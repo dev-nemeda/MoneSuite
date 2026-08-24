@@ -4,11 +4,13 @@ import { getRuntimeConfig } from "@/src/server/env";
 import { extractWbsDocuments } from "@/src/server/sync-service";
 import { WbsClient } from "@/src/server/wbs-client";
 import { persistWbsDocuments } from "@/src/server/wbs-document-store";
+import { ensureAccountingSetup } from "@/src/server/accounting-setup";
 
 export async function POST() {
   try {
     const user = await getChatGPTUser();
     assertAdmin(user?.userId, process.env.MONESUITE_ADMIN_USER_ID);
+    await ensureAccountingSetup();
     const client = new WbsClient(getRuntimeConfig(process.env));
     const documents = extractWbsDocuments(await client.listBillingDocuments());
     const result = await persistWbsDocuments(documents, user!.userId);
