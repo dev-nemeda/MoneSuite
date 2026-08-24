@@ -5,6 +5,10 @@ type Fetcher = (input: RequestInfo | URL, init?: RequestInit) => Promise<Respons
 
 export class WbsApiError extends Error {}
 
+function describeResponseShape(response: Record<string, unknown>) {
+  return Object.entries(response).map(([key, value]) => value && typeof value === "object" && !Array.isArray(value) ? `${key}[${Object.keys(value as Record<string, unknown>).sort().join(",")}]` : key).sort().join(",") || "none";
+}
+
 export function readWbsToken(response: Record<string, unknown>, name: "app_token" | "token") {
   if (typeof response[name] === "string") return response[name];
   if (name === "app_token" && typeof response.token === "string") return response.token;
@@ -12,7 +16,7 @@ export function readWbsToken(response: Record<string, unknown>, name: "app_token
   if (data && typeof data === "object" && typeof (data as Record<string, unknown>)[name] === "string") return (data as Record<string, string>)[name];
   const result = response.result;
   if (result && typeof result === "object" && typeof (result as Record<string, unknown>)[name] === "string") return (result as Record<string, string>)[name];
-  throw new WbsApiError(`WBS ${name === "app_token" ? "app " : "user "}token missing`);
+  throw new WbsApiError(`WBS ${name === "app_token" ? "app " : "user "}token missing; response fields: ${describeResponseShape(response)}`);
 }
 
 export class WbsClient {
