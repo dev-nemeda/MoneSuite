@@ -40,6 +40,6 @@ export class WbsClient {
 
   async listBillingDocuments() {
     const { appToken, token } = await this.tokens();
-    return this.request("/BillingDocs/search", { app_token: appToken, token, type: "all" });
+    return this.request("/BillingDocs/search", { app_token: appToken, token, type: "all", noDataTable: "1" });
   }
 }

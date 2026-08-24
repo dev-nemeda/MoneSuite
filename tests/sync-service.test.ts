@@ -8,3 +8,7 @@ test("accepts a documented WBS data-table response", () => {
 test("rejects malformed WBS document results instead of inventing records", () => {
   expect(() => extractWbsDocuments({ data: "not-a-list" })).toThrow("WBS response");
 });
+
+test("accepts the documented WBS DataTables aaData response", () => {
+  expect(extractWbsDocuments({ aaData: [{ id: 43, total_amount: 19.5 }] })).toEqual([{ id: "43", totalAmount: 19.5 }]);
+});
