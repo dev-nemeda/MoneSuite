@@ -32,7 +32,7 @@ MoneSuite wird von einer Einzelmandanten-Testinstallation zu einer verkaufbaren,
 - Developer erstellt und ändert MoneSuite-Pakete mit Funktionsfreigaben.
 - Developer weist Pakete Mandanten zunächst manuell zu.
 - Eine spätere WBS-/Nemeda-Shop-Integration kann Pakete automatisiert verlängern; sie ist nicht Teil der aktuellen Implementierung.
-- Der Developer-Bereich zeigt Mandantenstatus, Setup-Stand, Paket, Benutzer und Support-Sitzungen.
+- Der Developer-Bereich zeigt Mandantenstatus, Setup-Stand, Paket, Benutzer und Support-Sitzungen.sowie alle weiteren nützlicen einstelelungen. und kann jederzeit erweiter werden
 
 ## Sicherheitsanforderungen
 

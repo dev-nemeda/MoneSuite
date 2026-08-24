@@ -8,6 +8,7 @@ export { toMinorUnits } from "./wbs-document-normalization";
 const sourceType = "wbs_billing_document";
 
 export async function persistWbsDocuments(
+  tenantId: string,
   documents: ReadonlyArray<Readonly<{ id: string; totalAmount: number }>>,
   actorId: string,
 ) {
@@ -23,6 +24,7 @@ export async function persistWbsDocuments(
       .where(
         and(
           eq(importedDocuments.externalId, revision.externalId),
+          eq(importedDocuments.tenantId, tenantId),
           eq(importedDocuments.sourceType, sourceType),
           eq(importedDocuments.isCurrent, true),
         ),
@@ -47,6 +49,7 @@ export async function persistWbsDocuments(
       .where(
         and(
           eq(importedDocuments.externalId, revision.externalId),
+          eq(importedDocuments.tenantId, tenantId),
           eq(importedDocuments.contentHash, revision.contentHash),
           eq(importedDocuments.sourceType, sourceType),
         ),
@@ -61,6 +64,7 @@ export async function persistWbsDocuments(
     } else {
       await db.insert(importedDocuments).values({
         id: crypto.randomUUID(),
+        tenantId,
         externalId: revision.externalId,
         contentHash: revision.contentHash,
         sourceType,
@@ -85,11 +89,11 @@ export async function persistWbsDocuments(
   return summary;
 }
 
-export async function getWbsDocumentDashboard() {
+export async function getWbsDocumentDashboard(tenantId: string) {
   const rows = await getDb()
     .select({ amountMinor: importedDocuments.amountMinor })
     .from(importedDocuments)
-    .where(and(eq(importedDocuments.sourceType, sourceType), eq(importedDocuments.isCurrent, true)));
+    .where(and(eq(importedDocuments.tenantId, tenantId), eq(importedDocuments.sourceType, sourceType), eq(importedDocuments.isCurrent, true)));
 
   return { documentCount: rows.length, totalMinor: rows.reduce((total, row) => total + row.amountMinor, 0) };
 }

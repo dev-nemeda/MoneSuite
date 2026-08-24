@@ -13,7 +13,7 @@ export async function POST() {
     await ensureAccountingSetup();
     const client = new WbsClient(getRuntimeConfig(process.env));
     const documents = extractWbsDocuments(await client.listBillingDocuments());
-    const result = await persistWbsDocuments(documents, user!.userId);
+    const result = await persistWbsDocuments("nemeda", documents, user!.userId);
     return Response.json({ importedSourceDocuments: result.imported, skippedSourceDocuments: result.skipped });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Synchronisation fehlgeschlagen";
