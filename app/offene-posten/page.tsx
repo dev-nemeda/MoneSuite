@@ -1,0 +1,5 @@
+import { AppNavigation } from "@/src/components/app-navigation";
+
+export default function OpenItemsPage() {
+  return <main className="min-h-screen bg-slate-50 p-6 text-slate-950"><div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[220px_1fr]"><AppNavigation activeHref="/offene-posten" /><section><p className="text-xs font-bold uppercase tracking-[.2em] text-blue-700">Forderungen & Verbindlichkeiten</p><h1 className="mt-2 text-3xl font-semibold">Offene Posten</h1><p className="mt-2 max-w-2xl text-slate-600">Hier werden offene Rechnungen, Gutschriften und Zahlungen aus WBS nach dem Abgleich angezeigt.</p><div className="mt-6 grid gap-4 md:grid-cols-2"><article className="rounded-2xl border bg-white p-6"><h2 className="font-semibold">Debitoren</h2><p className="mt-2 text-sm leading-6 text-slate-600">Es sind noch keine offenen Debitorenposten ermittelt.</p></article><article className="rounded-2xl border bg-white p-6"><h2 className="font-semibold">Kreditoren</h2><p className="mt-2 text-sm leading-6 text-slate-600">Es sind noch keine offenen Kreditorenposten ermittelt.</p></article></div></section></div></main>;
+}

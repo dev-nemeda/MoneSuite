@@ -1,0 +1,5 @@
+import { AppNavigation } from "@/src/components/app-navigation";
+
+export default function ChartOfAccountsPage() {
+  return <main className="min-h-screen bg-slate-50 p-6 text-slate-950"><div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[220px_1fr]"><AppNavigation activeHref="/kontenplan" /><section><p className="text-xs font-bold uppercase tracking-[.2em] text-blue-700">Stammdaten</p><h1 className="mt-2 text-3xl font-semibold">Kontenplan</h1><p className="mt-2 max-w-2xl text-slate-600">Verwalte aktive Konten und ordne sie den WBS-Artikelkategorien zu.</p><div className="mt-6 rounded-2xl border bg-white p-6"><h2 className="text-lg font-semibold">Konten einrichten</h2><p className="mt-2 text-sm leading-6 text-slate-600">Der Kontenplan ist noch nicht eingerichtet. Lege zuerst die Konten fest, bevor automatische Buchungsregeln aktiviert werden.</p><a className="mt-4 inline-block rounded-lg border px-3 py-2 text-sm font-semibold" href="/einstellungen">Zu den Einstellungen</a></div></section></div></main>;
+}
