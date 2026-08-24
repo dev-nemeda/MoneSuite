@@ -11,6 +11,12 @@ test("accepts the WBS search response returned in data.rows", () => {
   ]);
 });
 
+test("accepts a WBS decimal amount returned as a string", () => {
+  expect(extractWbsDocuments({ data: { rows: [{ id: 45, total_amount: "23.50" }] } })).toEqual([
+    { id: "45", totalAmount: 23.5 },
+  ]);
+});
+
 test("rejects malformed WBS document results instead of inventing records", () => {
   expect(() => extractWbsDocuments({ data: { records: [] } })).toThrow("data[records]");
 });

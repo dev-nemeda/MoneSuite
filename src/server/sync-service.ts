@@ -22,6 +22,14 @@ function describeRecordShape(record: Record<string, unknown>) {
   );
 }
 
+function parseWbsAmount(value: unknown) {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value !== "string" || !/^-?\d+(?:\.\d+)?$/.test(value.trim())) return null;
+
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
 export function extractWbsDocuments(response: Record<string, unknown>): WbsDocumentSummary[] {
   const nestedRows =
     response.data && typeof response.data === "object" && !Array.isArray(response.data)
@@ -41,9 +49,10 @@ export function extractWbsDocuments(response: Record<string, unknown>): WbsDocum
   return rows.map((item) => {
     if (!item || typeof item !== "object") throw new Error("WBS response contains an invalid document");
     const record = item as Record<string, unknown>;
-    if ((typeof record.id !== "string" && typeof record.id !== "number") || typeof record.total_amount !== "number") {
+    const totalAmount = parseWbsAmount(record.total_amount);
+    if ((typeof record.id !== "string" && typeof record.id !== "number") || totalAmount === null) {
       throw new Error(`WBS response contains an incomplete document; first row fields: ${describeRecordShape(record)}`);
     }
-    return { id: String(record.id), totalAmount: record.total_amount };
+    return { id: String(record.id), totalAmount };
   });
 }
