@@ -7,6 +7,7 @@ export class WbsApiError extends Error {}
 
 export function readWbsToken(response: Record<string, unknown>, name: "app_token" | "token") {
   if (typeof response[name] === "string") return response[name];
+  if (name === "app_token" && typeof response.token === "string") return response.token;
   const data = response.data;
   if (data && typeof data === "object" && typeof (data as Record<string, unknown>)[name] === "string") return (data as Record<string, string>)[name];
   const result = response.result;

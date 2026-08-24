@@ -6,6 +6,10 @@ test("reads a WBS token nested in the API data envelope", () => {
   expect(readWbsToken({ data: { app_token: "token-value" } }, "app_token")).toBe("token-value");
 });
 
+test("accepts the WBS app token returned under the generic token field", () => {
+  expect(readWbsToken({ token: "app-token-value" }, "app_token")).toBe("app-token-value");
+});
+
 test("authenticates before retrieving real billing documents", async () => {
   const urls: string[] = [];
   const client = new WbsClient({ companyId: "1", appKey: "key", appSecret: "secret", username: "admin", password: "password" }, async (input) => {
