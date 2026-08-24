@@ -18,3 +18,9 @@ test("rejects malformed WBS document results instead of inventing records", () =
 test("accepts the documented WBS DataTables aaData response", () => {
   expect(extractWbsDocuments({ aaData: [{ id: 43, total_amount: 19.5 }] })).toEqual([{ id: "43", totalAmount: 19.5 }]);
 });
+
+test("describes incomplete WBS document fields without including their values", () => {
+  expect(() => extractWbsDocuments({ data: { rows: [{ document_id: 45, total: "23.50" }] } })).toThrow(
+    "document_id:number,total:string",
+  );
+});
