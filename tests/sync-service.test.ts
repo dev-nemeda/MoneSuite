@@ -6,7 +6,7 @@ test("accepts a documented WBS data-table response", () => {
 });
 
 test("rejects malformed WBS document results instead of inventing records", () => {
-  expect(() => extractWbsDocuments({ data: "not-a-list" })).toThrow("WBS response");
+  expect(() => extractWbsDocuments({ data: { records: [] } })).toThrow("data[records]");
 });
 
 test("accepts the documented WBS DataTables aaData response", () => {

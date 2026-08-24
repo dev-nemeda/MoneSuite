@@ -1,8 +1,25 @@
 export type WbsDocumentSummary = Readonly<{ id: string; totalAmount: number }>;
 
+function describeResponseShape(response: Record<string, unknown>) {
+  return (
+    Object.entries(response)
+      .map(([key, value]) =>
+        value && typeof value === "object" && !Array.isArray(value)
+          ? `${key}[${Object.keys(value as Record<string, unknown>).sort().join(",")}]`
+          : key,
+      )
+      .sort()
+      .join(",") || "none"
+  );
+}
+
 export function extractWbsDocuments(response: Record<string, unknown>): WbsDocumentSummary[] {
   const rows = Array.isArray(response.data) ? response.data : Array.isArray(response.aaData) ? response.aaData : null;
-  if (!rows) throw new Error("WBS response does not contain a document list");
+  if (!rows) {
+    throw new Error(
+      `WBS response does not contain a document list; response fields: ${describeResponseShape(response)}`,
+    );
+  }
   return rows.map((item) => {
     if (!item || typeof item !== "object") throw new Error("WBS response contains an invalid document");
     const record = item as Record<string, unknown>;
