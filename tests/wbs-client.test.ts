@@ -1,5 +1,10 @@
 import { expect, test } from "vitest";
 import { WbsClient } from "../src/server/wbs-client";
+import { readWbsToken } from "../src/server/wbs-client";
+
+test("reads a WBS token nested in the API data envelope", () => {
+  expect(readWbsToken({ data: { app_token: "token-value" } }, "app_token")).toBe("token-value");
+});
 
 test("authenticates before retrieving real billing documents", async () => {
   const urls: string[] = [];

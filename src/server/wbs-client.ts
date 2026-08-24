@@ -5,6 +5,15 @@ type Fetcher = (input: RequestInfo | URL, init?: RequestInit) => Promise<Respons
 
 export class WbsApiError extends Error {}
 
+export function readWbsToken(response: Record<string, unknown>, name: "app_token" | "token") {
+  if (typeof response[name] === "string") return response[name];
+  const data = response.data;
+  if (data && typeof data === "object" && typeof (data as Record<string, unknown>)[name] === "string") return (data as Record<string, string>)[name];
+  const result = response.result;
+  if (result && typeof result === "object" && typeof (result as Record<string, unknown>)[name] === "string") return (result as Record<string, string>)[name];
+  throw new WbsApiError(`WBS ${name === "app_token" ? "app " : "user "}token missing`);
+}
+
 export class WbsClient {
   constructor(private readonly config: RuntimeConfig, private readonly fetcher: Fetcher = fetch) {}
 
@@ -18,10 +27,9 @@ export class WbsClient {
 
   private async tokens() {
     const app = await this.request("/app/auth", { company_id: this.config.companyId, key: this.config.appKey, secret: this.config.appSecret });
-    if (typeof app.app_token !== "string") throw new WbsApiError("WBS app token missing");
-    const login = await this.request("/login/login", { username: this.config.username, password: this.config.password, app_token: app.app_token });
-    if (typeof login.token !== "string") throw new WbsApiError("WBS user token missing");
-    return { appToken: app.app_token, token: login.token };
+    const appToken = readWbsToken(app, "app_token");
+    const login = await this.request("/login/login", { username: this.config.username, password: this.config.password, app_token: appToken });
+    return { appToken, token: readWbsToken(login, "token") };
   }
 
   async listBillingDocuments() {
