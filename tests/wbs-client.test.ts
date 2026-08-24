@@ -14,6 +14,10 @@ test("surfaces a WBS API error message without reading a token", () => {
   expect(() => readWbsToken({ error: true, error_msg: "Invalid application" }, "app_token")).toThrow("Invalid application");
 });
 
+test("surfaces WBS error_msg even when WBS marks error as false", () => {
+  expect(() => readWbsToken({ error: false, error_msg: "Application key rejected" }, "app_token")).toThrow("Application key rejected");
+});
+
 test("authenticates before retrieving real billing documents", async () => {
   const urls: string[] = [];
   const client = new WbsClient({ companyId: "1", appKey: "key", appSecret: "secret", username: "admin", password: "password" }, async (input) => {
