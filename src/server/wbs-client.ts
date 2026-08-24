@@ -10,6 +10,7 @@ function describeResponseShape(response: Record<string, unknown>) {
 }
 
 export function readWbsToken(response: Record<string, unknown>, name: "app_token" | "token") {
+  if (response.error && typeof response.error_msg === "string") throw new WbsApiError(`WBS API: ${response.error_msg}`);
   if (typeof response[name] === "string") return response[name];
   if (name === "app_token" && typeof response.token === "string") return response.token;
   const data = response.data;
