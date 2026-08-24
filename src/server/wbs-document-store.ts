@@ -97,3 +97,7 @@ export async function getWbsDocumentDashboard(tenantId: string) {
 
   return { documentCount: rows.length, totalMinor: rows.reduce((total, row) => total + row.amountMinor, 0) };
 }
+
+export async function getCurrentWbsDocuments(tenantId: string) {
+  return getDb().select({ externalId: importedDocuments.externalId, amountMinor: importedDocuments.amountMinor, importedAt: importedDocuments.importedAt }).from(importedDocuments).where(and(eq(importedDocuments.tenantId, tenantId), eq(importedDocuments.sourceType, sourceType), eq(importedDocuments.isCurrent, true)));
+}
