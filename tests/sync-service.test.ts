@@ -5,6 +5,12 @@ test("accepts a documented WBS data-table response", () => {
   expect(extractWbsDocuments({ data: [{ id: 42, total_amount: 12.5 }] })).toEqual([{ id: "42", totalAmount: 12.5 }]);
 });
 
+test("accepts the WBS search response returned in data.rows", () => {
+  expect(extractWbsDocuments({ data: { rows: [{ id: 44, total_amount: 23.5 }] } })).toEqual([
+    { id: "44", totalAmount: 23.5 },
+  ]);
+});
+
 test("rejects malformed WBS document results instead of inventing records", () => {
   expect(() => extractWbsDocuments({ data: { records: [] } })).toThrow("data[records]");
 });

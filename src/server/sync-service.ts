@@ -14,7 +14,16 @@ function describeResponseShape(response: Record<string, unknown>) {
 }
 
 export function extractWbsDocuments(response: Record<string, unknown>): WbsDocumentSummary[] {
-  const rows = Array.isArray(response.data) ? response.data : Array.isArray(response.aaData) ? response.aaData : null;
+  const nestedRows =
+    response.data && typeof response.data === "object" && !Array.isArray(response.data)
+      ? (response.data as Record<string, unknown>).rows
+      : null;
+  const rows =
+    Array.isArray(response.data) || Array.isArray(response.aaData)
+      ? (response.data ?? response.aaData)
+      : Array.isArray(nestedRows)
+        ? nestedRows
+        : null;
   if (!rows) {
     throw new Error(
       `WBS response does not contain a document list; response fields: ${describeResponseShape(response)}`,
